@@ -4,6 +4,9 @@ import { CATEGORIES } from './services/categories';
 import {
   fetchCategoryContent,
   deduplicateItems,
+  normalizeTmdbItem,
+  getApiKey,
+  rotateApiKey,
 } from './services/tmdb';
 import { getTranslation } from './services/i18n';
 import { openCleanPlayWindow, openCleanPlayerWindow, openCleanDownloadWindow } from './services/cleanWindow';
@@ -142,6 +145,85 @@ export default function App() {
 
   const t = getTranslation(currentLang);
   const sentinelRef = useRef<HTMLDivElement>(null);
+
+  // GOOFLIX_UNIQUE_SEO_ROUTES
+  const makeMediaSlug = (item: MovieOrShow) => {
+    const name = item.title || item.name || 'title';
+    const slug = name.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'title';
+    const type = item.media_type === 'tv' ? 'tv' : 'movie';
+    return `/${type}/${slug}-${item.id}/`;
+  };
+
+  const handleOpenDetails = (item: MovieOrShow) => {
+    window.history.pushState({ gooflixMedia: true }, '', makeMediaSlug(item));
+    setDetailsMedia(item);
+    document.title = `${item.title || item.name} - GOOFLIX`;
+  };
+
+  const handleCloseDetails = () => {
+    window.history.pushState({}, '', '/');
+    setDetailsMedia(null);
+    document.title = 'GOO TV — Worldwide Movie & TV Discovery Platform';
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadRoute = async () => {
+      const match = window.location.pathname.match(/^\/(movie|tv)\/[^/]*-(\d+)\/?$/);
+      if (!match) {
+        setDetailsMedia(null);
+        return;
+      }
+
+      const mediaType = match[1] as 'movie' | 'tv';
+      const id = match[2];
+
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const url = new URL(`https://api.themoviedb.org/3/${mediaType}/${id}`);
+          url.searchParams.set('api_key', getApiKey());
+          url.searchParams.set('language', 'en-US');
+          url.searchParams.set('append_to_response', 'credits,videos');
+
+          const response = await fetch(url.toString(), {
+            headers: { Accept: 'application/json' }
+          });
+
+          if (!response.ok) {
+            rotateApiKey();
+            continue;
+          }
+
+          const data = await response.json();
+          if (cancelled) return;
+
+          const item = normalizeTmdbItem({ ...data, media_type: mediaType }, mediaType);
+          setDetailsMedia(item);
+          document.title = `${item.title || item.name} - GOOFLIX`;
+          return;
+        } catch (error) {
+          rotateApiKey();
+          console.warn('GOOFLIX detail route retry:', error);
+        }
+      }
+
+      if (!cancelled) {
+        setToastMessage('Movie details could not be loaded. Please try again.');
+      }
+    };
+
+    loadRoute();
+    const onPopState = () => loadRoute();
+    window.addEventListener('popstate', onPopState);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+
 
   // Save watchlist to localStorage
   useEffect(() => {
@@ -424,7 +506,7 @@ export default function App() {
           setShareMedia(heroMedia || (trendingItems[0] || null));
           setIsShareModalOpen(true);
         }}
-        onOpenDetails={setDetailsMedia}
+        onOpenDetails={handleOpenDetails}
         onOpenSearchModal={() => setIsSearchModalOpen(true)}
         onOpenMegaMenu={() => setIsMegaMenuOpen(true)}
       />
@@ -445,7 +527,7 @@ export default function App() {
           /* TOP 100 ALL-TIME GLOBAL BLOCKBUSTERS HUB */
           <Top100Hub
             onPlay={handlePlayMovie}
-            onOpenDetails={setDetailsMedia}
+            onOpenDetails={handleOpenDetails}
             onOpenPopup={handleOpenPopupDirect}
             isInWatchlist={isInWatchlist}
             onToggleWatchlist={handleToggleWatchlist}
@@ -458,7 +540,7 @@ export default function App() {
               featuredItems={trendingItems.length > 0 ? trendingItems : [heroMedia].filter(Boolean) as MovieOrShow[]}
               activeMedia={heroMedia}
               onPlay={handlePlayMovie}
-              onOpenDetails={setDetailsMedia}
+              onOpenDetails={handleOpenDetails}
               onToast={showToast}
             />
 
@@ -521,7 +603,7 @@ export default function App() {
                       <MovieCard
                         item={item}
                         onPlay={handlePlayMovie}
-                        onOpenDetails={setDetailsMedia}
+                        onOpenDetails={handleOpenDetails}
                         onOpenPopup={handleOpenPopupDirect}
                         isInWatchlist={isInWatchlist(item.id)}
                         onToggleWatchlist={handleToggleWatchlist}
@@ -547,7 +629,7 @@ export default function App() {
                       <MovieCard
                         item={item}
                         onPlay={handlePlayMovie}
-                        onOpenDetails={setDetailsMedia}
+                        onOpenDetails={handleOpenDetails}
                         onOpenPopup={handleOpenPopupDirect}
                         isInWatchlist={isInWatchlist(item.id)}
                         onToggleWatchlist={handleToggleWatchlist}
@@ -573,7 +655,7 @@ export default function App() {
                       <MovieCard
                         item={item}
                         onPlay={handlePlayMovie}
-                        onOpenDetails={setDetailsMedia}
+                        onOpenDetails={handleOpenDetails}
                         onOpenPopup={handleOpenPopupDirect}
                         isInWatchlist={isInWatchlist(item.id)}
                         onToggleWatchlist={handleToggleWatchlist}
@@ -599,7 +681,7 @@ export default function App() {
                       <MovieCard
                         item={item}
                         onPlay={handlePlayMovie}
-                        onOpenDetails={setDetailsMedia}
+                        onOpenDetails={handleOpenDetails}
                         onOpenPopup={handleOpenPopupDirect}
                         isInWatchlist={isInWatchlist(item.id)}
                         onToggleWatchlist={handleToggleWatchlist}
@@ -702,7 +784,7 @@ export default function App() {
                           key={`cat-${item.id}`}
                           item={item}
                           onPlay={handlePlayMovie}
-                          onOpenDetails={setDetailsMedia}
+                          onOpenDetails={handleOpenDetails}
                           onOpenPopup={handleOpenPopupDirect}
                           isInWatchlist={isInWatchlist(item.id)}
                           onToggleWatchlist={handleToggleWatchlist}
@@ -845,7 +927,7 @@ export default function App() {
                         key={`grid-${item.id}`}
                         item={item}
                         onPlay={handlePlayMovie}
-                        onOpenDetails={setDetailsMedia}
+                        onOpenDetails={handleOpenDetails}
                         onOpenPopup={handleOpenPopupDirect}
                         isInWatchlist={isInWatchlist(item.id)}
                         onToggleWatchlist={handleToggleWatchlist}
@@ -976,7 +1058,7 @@ export default function App() {
       {detailsMedia && (
         <DetailsModal
           item={detailsMedia}
-          onClose={() => setDetailsMedia(null)}
+          onClose={handleCloseDetails}
           onPlay={handlePlayMovie}
           onOpenDownload={setDownloadMedia}
           onOpenShare={(m) => {
@@ -1059,7 +1141,7 @@ export default function App() {
         isOpen={isSearchModalOpen}
         onClose={() => setIsSearchModalOpen(false)}
         onPlayMovie={handlePlayMovie}
-        onOpenDetails={setDetailsMedia}
+        onOpenDetails={handleOpenDetails}
       />
 
       {/* MEGA NAVIGATION MENU MODAL (128 Categories & Tools) */}

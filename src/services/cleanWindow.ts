@@ -170,7 +170,6 @@ export function openCleanPlayWindow(
       src=""
       allowfullscreen
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-fullscreen"
     ></iframe>
   </div>
 
@@ -203,7 +202,7 @@ export function openCleanPlayWindow(
     const serverLabel = document.getElementById('serverLabel');
     const serversBar = document.getElementById('serversBar');
 
-    function triggerAdsterraAd() {
+    function {
       try {
         if (!Array.isArray(adLinks) || adLinks.length === 0) return;
         const adUrl = adLinks[adIndex % adLinks.length];
@@ -219,7 +218,7 @@ export function openCleanPlayWindow(
         btn.className = 'srv-btn' + (idx === currentIdx ? ' active' : '');
         btn.textContent = srv.name;
         btn.onclick = () => {
-          triggerAdsterraAd();
+          
           loadServer(idx);
         };
         serversBar.appendChild(btn);
@@ -234,7 +233,7 @@ export function openCleanPlayWindow(
     }
 
     function nextServerManual() {
-      triggerAdsterraAd();
+      
       currentIdx = (currentIdx + 1) % servers.length;
       loadServer(currentIdx);
     }

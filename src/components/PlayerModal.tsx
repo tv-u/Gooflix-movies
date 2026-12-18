@@ -73,7 +73,6 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({
 
   const selectServer = useCallback((idx: number) => {
     setCurrentServerIndex(idx);
-    triggerAdsterraSmartAd();
     showToast(`Switched to ${STREAM_SERVERS[idx].name} (${STREAM_SERVERS[idx].providerHost})`);
   }, [showToast]);
 
@@ -194,7 +193,6 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({
   };
 
   const popoutCleanWindow = () => {
-    triggerAdsterraSmartAd();
     openCleanPlayerWindow(item, currentSeason, currentEpisode);
     showToast('Opened clean popup window');
   };
@@ -333,7 +331,6 @@ export const PlayerModal: React.FC<PlayerModalProps> = ({
               className="w-full h-full border-0 absolute inset-0 z-10"
               allowFullScreen
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write; screen-wake-lock"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-fullscreen"
             />
           </div>
 

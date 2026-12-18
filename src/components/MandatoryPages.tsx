@@ -245,7 +245,7 @@ export const MandatoryPages: React.FC<MandatoryPagesProps> = ({
                 </div>
                 <h4 className="text-sm font-extrabold text-white truncate">{srv.name}</h4>
                 <div className="flex items-center justify-between text-[11px] text-gray-400 pt-1 border-t border-white/5">
-                  <span className="text-amber-400">{srv.quality}</span>
+                  <span className="text-amber-400">{srv.speed}</span>
                   <span className="text-emerald-400 font-mono">18ms</span>
                 </div>
               </div>

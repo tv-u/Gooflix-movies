@@ -291,7 +291,7 @@ export default function App() {
   // Clean Window Popup Player action
   const handleOpenPopupDirect = (item: MovieOrShow) => {
     saveToHistory(item);
-    openCleanPlayerWindow(item, 1, 1, item.isDubbedHindi ? 'hi' : undefined);
+    openCleanPlayerWindow(item, 1, 1);
     showToast('🎬 Clean Popup Window opened for direct high-speed playback!');
   };
 

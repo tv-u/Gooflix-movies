@@ -129,7 +129,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
   const handleCleanPopupPlay = (e: React.MouseEvent) => {
     e.stopPropagation();
-    openCleanPlayWindow(currentItem, 1, 1, currentItem.isDubbedHindi ? 'hi' : undefined);
+    openCleanPlayWindow(currentItem, 1, 1);
     if (onToast) {
       onToast('⚡ Clean Popup Window opened for direct high-speed playback!');
     }
@@ -137,7 +137,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
   const handleCleanPopupDownload = (e: React.MouseEvent) => {
     e.stopPropagation();
-    openCleanDownloadWindow(currentItem, '4k', 1, 1);
+    openCleanDownloadWindow(currentItem);
     if (onToast) {
       onToast('⚡ Clean Download Window opened for 4K / 1080p direct stream!');
     }

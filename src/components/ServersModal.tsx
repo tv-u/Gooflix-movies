@@ -72,11 +72,11 @@ export const ServersModal: React.FC<ServersModalProps> = ({
                     <span className="truncate">{server.name}</span>
                   </div>
                   <div className="text-[10px] text-gray-400 mt-1 flex items-center gap-1.5">
-                    <span className="text-amber-400 font-medium">{server.quality}</span>
+                    <span className="text-amber-400 font-medium">{server.speed}</span>
                     <span>•</span>
                     <span>{server.speed}</span>
                   </div>
-                  <div className="text-[9px] text-gray-500 truncate mt-0.5">{server.audioInfo}</div>
+                  <div className="text-[9px] text-gray-500 truncate mt-0.5">{'Audio availability depends on provider'}</div>
                 </div>
 
                 {isActive && (

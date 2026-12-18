@@ -57,11 +57,11 @@ export const DetailsModal: React.FC<DetailsModalProps> = ({
   const downloadLinks = getDownloadLinks(item);
 
   const handleCleanPopupPlay = (season = 1, episode = 1) => {
-    openCleanPlayWindow(item, season, episode, item.isDubbedHindi ? 'hi' : undefined);
+    openCleanPlayWindow(item, season, episode);
   };
 
   const handleCleanPopupDownload = (quality: '4k' | '1080p' | '720p' | '480p' = '4k', season = 1, episode = 1) => {
-    openCleanDownloadWindow(item, quality, season, episode);
+    openCleanDownloadWindow(item);
   };
 
   const scrollToDownloads = () => {

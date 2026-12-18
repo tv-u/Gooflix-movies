@@ -146,7 +146,6 @@ Error generating stack: `+e.message+`
       src=""
       allowfullscreen
       allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-fullscreen"
     ></iframe>
   </div>
 
@@ -179,7 +178,7 @@ Error generating stack: `+e.message+`
     const serverLabel = document.getElementById('serverLabel');
     const serversBar = document.getElementById('serversBar');
 
-    function triggerAdsterraAd() {
+    function {
       try {
         if (!Array.isArray(adLinks) || adLinks.length === 0) return;
         const adUrl = adLinks[adIndex % adLinks.length];
@@ -195,7 +194,7 @@ Error generating stack: `+e.message+`
         btn.className = 'srv-btn' + (idx === currentIdx ? ' active' : '');
         btn.textContent = srv.name;
         btn.onclick = () => {
-          triggerAdsterraAd();
+          
           loadServer(idx);
         };
         serversBar.appendChild(btn);
@@ -210,7 +209,7 @@ Error generating stack: `+e.message+`
     }
 
     function nextServerManual() {
-      triggerAdsterraAd();
+      
       currentIdx = (currentIdx + 1) % servers.length;
       loadServer(currentIdx);
     }

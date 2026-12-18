@@ -22,13 +22,13 @@ export const STREAM_SERVERS: PlayerServerDef[] = [
     getTv: (id, s, e) => `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}`,
   },
   {
-    id: 'autoembed',
-    name: 'AutoEmbed',
-    providerHost: 'player.autoembed.cc',
+    id: 'vidsrcpm',
+    name: 'VidSrc PM',
+    providerHost: 'vidsrc.pm',
     speed: 'Fast',
     isRecommended: true,
-    getMovie: (id) => `https://player.autoembed.cc/embed/movie/${id}`,
-    getTv: (id, s, e) => `https://player.autoembed.cc/embed/tv/${id}/${s}/${e}`,
+    getMovie: (id) => `https://vidsrc.pm/embed/movie/${id}`,
+    getTv: (id, s, e) => `https://vidsrc.pm/embed/tv/${id}/${s}/${e}`,
   },
   {
     id: 'embedsu',
@@ -95,14 +95,7 @@ export const STREAM_SERVERS: PlayerServerDef[] = [
     getMovie: (id) => `https://vidfast.pro/movie/${id}`,
     getTv: (id, s, e) => `https://vidfast.pro/tv/${id}/${s}/${e}`,
   },
-  {
-    id: 'vidsrcpm',
-    name: 'VidSrc PM',
-    providerHost: 'vidsrc.pm',
-    speed: 'Standard',
-    getMovie: (id) => `https://vidsrc.pm/embed/movie/${id}`,
-    getTv: (id, s, e) => `https://vidsrc.pm/embed/tv/${id}/${s}/${e}`,
-  },
+
   {
     id: 'vidlink',
     name: 'VidLink',
@@ -130,8 +123,8 @@ export function getEmbedReferenceLinks(media: MovieOrShow): EmbedReferenceLinks 
       ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=1&e=1`
       : `https://multiembed.mov/?video_id=${id}&tmdb=1`,
     secondaryEmbed: isTv
-      ? `https://player.autoembed.cc/embed/tv/${id}/1/1`
-      : `https://player.autoembed.cc/embed/movie/${id}`,
+      ? `https://vidsrc.pm/embed/tv/${id}/1/1`
+      : `https://vidsrc.pm/embed/movie/${id}`,
     tertiaryEmbed: isTv
       ? `https://embed.su/embed/tv/${id}/1/1`
       : `https://embed.su/embed/movie/${id}`,
@@ -152,8 +145,8 @@ export function getDownloadLinks(media: MovieOrShow): StandaloneDownloadLinks {
     ? `https://multiembed.mov/?video_id=${id}&tmdb=1&s=1&e=1`
     : `https://multiembed.mov/?video_id=${id}&tmdb=1`;
   const secondary = isTv
-    ? `https://player.autoembed.cc/embed/tv/${id}/1/1`
-    : `https://player.autoembed.cc/embed/movie/${id}`;
+    ? `https://vidsrc.pm/embed/tv/${id}/1/1`
+    : `https://vidsrc.pm/embed/movie/${id}`;
   const tertiary = isTv
     ? `https://embed.su/embed/tv/${id}/1/1`
     : `https://embed.su/embed/movie/${id}`;

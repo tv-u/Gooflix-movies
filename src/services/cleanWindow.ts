@@ -296,8 +296,8 @@ export function openCleanDownloadWindow(
     {
       label: 'Secondary Embed Source',
       url: isTv
-        ? `https://player.autoembed.cc/embed/tv/${id}/1/1`
-        : `https://player.autoembed.cc/embed/movie/${id}`,
+        ? `https://vidsrc.pm/embed/tv/${id}/1/1`
+        : `https://vidsrc.pm/embed/movie/${id}`,
     },
     ...(ADSTERRA_DIRECT_LINKS[0]
       ? [{ label: 'Sponsor Link', url: ADSTERRA_DIRECT_LINKS[0] }]
